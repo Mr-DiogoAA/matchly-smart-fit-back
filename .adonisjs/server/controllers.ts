@@ -6,6 +6,7 @@
 export const controllers = {
   AccessToken: () => import('#controllers/access_token_controller'),
   Analysis: () => import('#controllers/analysis_controller'),
+  FirebaseAuth: () => import('#controllers/firebase_auth_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
   Profile: () => import('#controllers/profile_controller'),
 }

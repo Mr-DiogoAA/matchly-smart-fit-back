@@ -10,6 +10,9 @@ export interface ApiDefinition {
       store: typeof routes['auth.access_token.store']
       destroy: typeof routes['auth.access_token.destroy']
     }
+    firebaseAuth: {
+      store: typeof routes['auth.firebase_auth.store']
+    }
   }
   profile: {
     profile: {

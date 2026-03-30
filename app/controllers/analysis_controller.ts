@@ -49,17 +49,17 @@ export default class AnalysisController {
     await analysisService.processJob(job)
 
     await job.load('candidates')
-    const sortedCandidates = job.candidates.sort((a, b) => b.score - a.score)
+    const sortedCandidates = job.candidates.sort((a, b) => Number(b.score) - Number(a.score))
 
     return ApiResponse.created(response, {
       analysis_id: job.id,
       status: job.status,
       total: job.totalFiles,
-      best_score: job.bestScore,
-      average_score: job.averageScore,
+      best_score: Number(job.bestScore),
+      average_score: Number(job.averageScore),
       candidates: sortedCandidates.map((c) => ({
         candidate_id: c.name,
-        fit_score: c.score,
+        fit_score: Number(c.score),
         summary: c.summary,
       })),
     })
@@ -76,7 +76,7 @@ export default class AnalysisController {
     }
 
     await job.load('candidates')
-    const sortedCandidates = job.candidates.sort((a, b) => b.score - a.score)
+    const sortedCandidates = job.candidates.sort((a, b) => Number(b.score) - Number(a.score))
 
     return ApiResponse.success(response, {
       data: {
@@ -89,7 +89,7 @@ export default class AnalysisController {
         error_message: job.errorMessage,
         candidates: sortedCandidates.map((c) => ({
           candidate_id: c.name,
-          fit_score: c.score,
+          fit_score: Number(c.score),
           summary: c.summary,
         })),
         created_at: job.createdAt,
