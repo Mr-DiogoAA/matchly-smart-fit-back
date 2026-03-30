@@ -15,6 +15,10 @@ router.get('/', () => {
   return { hello: 'world' }
 })
 
+router.get('/health', () => {
+  return { status: 'ok' }
+})
+
 router
   .group(() => {
     // Auth routes
@@ -22,6 +26,7 @@ router
       .group(() => {
         router.post('signup', [controllers.NewAccount, 'store'])
         router.post('login', [controllers.AccessToken, 'store'])
+        router.post('google', [controllers.FirebaseAuth, 'store'])
         router.post('logout', [controllers.AccessToken, 'destroy']).use(middleware.auth())
       })
       .prefix('auth')
